@@ -99,8 +99,10 @@ void main() {
     color.w *= color.w;
     color = vec4(color.www, 1.0);
   #else
-    if (isColored) {
+        if (isColored) {
       color.rgb *= color.rgb*1.2;
+    } else {
+      color.rgb *= color.rgb;
     }
   #endif
 
