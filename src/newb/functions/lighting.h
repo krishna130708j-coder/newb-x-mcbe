@@ -165,7 +165,7 @@ vec3 nlEntityLighting(nl_skycolor skycol, nl_environment env, vec3 pos, vec4 nor
     // direct light from top
     light = (NL_SUNLIGHT_INTENSITY*l*sunLightAttenuation)*sunLightTint(env.dayFactor, env.rainFactor);
     vec3 N = normalize(mul(world, normal)).xyz;
-    light *= 0.9 + max(N.y, 0.0);
+    light *= 0.8 + 1.7*max(N.y, 0.0);
 
     // sky ambient
     lum = luminance(light);
