@@ -49,9 +49,9 @@
 #define NL_END_AMBIENT    vec3(1.98,1.25,2.3)
 
 /* Sun/moon light color */
-#define NL_DAWN_SUNLIGHT_COL   vec3(1.0,0.4,0.1)
+#define NL_DAWN_SUNLIGHT_COL   vec3(1.0,0.65,0.45)
 #define NL_NOON_SUNLIGHT_COL   vec3(1.0,0.92,0.85)
-#define NL_NIGHT_MOONLIGHT_COL vec3(0.01,0.03,0.2)
+#define NL_NIGHT_MOONLIGHT_COL vec3(0.07,0.09,0.16)
 
 /* Torch colors */
 #define NL_OVERWORLD_TORCH_COL  vec3(1.0,0.52,0.18)
