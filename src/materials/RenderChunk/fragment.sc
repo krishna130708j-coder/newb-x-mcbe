@@ -28,6 +28,19 @@ void main() {
 
   vec3 glow = nlGlow(s_MatTexture, v_texcoord0, v_extra.a);
 
+    #ifndef RENDER_AS_BILLBOARDS
+  if (v_extra.b < 0.5) {
+    #ifdef TRANSPARENT
+      diffuse.a *= color.a;
+    #else
+      diffuse.a = 1.0;
+    #endif
+    diffuse.rgb *= color.rgb;
+    diffuse.rgb = mix(diffuse.rgb, v_fog.rgb, v_fog.a);
+    gl_FragColor = diffuse;
+    return;
+  }
+  #endif
   diffuse.rgb *= diffuse.rgb;
 
   #if defined(TRANSPARENT) && !(defined(SEASONS) || defined(RENDER_AS_BILLBOARDS))
