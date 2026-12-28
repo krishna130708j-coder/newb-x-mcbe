@@ -181,6 +181,18 @@ void main() {
     }
   #endif
 
+    #ifndef RENDER_AS_BILLBOARDS
+  if (water < 0.5) {
+    #ifdef SEASONS
+      color = vec4(a_color0.aaa, 1.0);
+    #else
+      color = a_color0;
+    #endif
+    color.rgb *= texture2DLod(s_LightMapTexture, uv1, 0.0).rgb;
+    fogColor.rgb = FogColor.rgb;
+    fogColor.a = clamp((relativeDist - FogAndDistanceControl.x)/(FogAndDistanceControl.y - FogAndDistanceControl.x), 0.0, 1.0);
+  }
+  #endif
   v_extra = vec4(shade, worldPos.y, water, shimmer);
   v_refl = refl;
   v_texcoord0 = uv0;
